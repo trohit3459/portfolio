@@ -74,13 +74,14 @@ a{color:inherit}
 .tag{font:600 13px "Mukta",sans-serif;padding:2px 10px;border-radius:99px;background:var(--gold);color:#3b2600}
 .tag.blue{background:var(--jerry);color:#fff}
 .links{display:grid;gap:12px}
-.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 10px 10px 12px;box-shadow:0 1px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px 10px 12px;box-shadow:0 1px 0 var(--line);transition:transform .15s,box-shadow .15s}
 .item:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px rgba(0,0,0,.35)}
 .go{flex:1;display:flex;align-items:center;gap:12px;text-decoration:none;min-height:48px}
 .ico{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff}
 .ico svg{width:24px;height:24px}
 .yt{background:var(--yt)}.ig{background:linear-gradient(45deg,#f9a12e,#e1306c 50%,#833ab4)}.mail{background:var(--bg)}.gh{background:light-dark(#1f2328,#3a4148)}.li{background:#0a66c2}
 .go b{display:block;font-weight:600;font-size:17px;line-height:1.2}
+.go::after{content:"›";margin-left:auto;font-size:26px;line-height:1;color:var(--soft)}
 .go small{display:block;color:var(--soft);font-size:14px;overflow-wrap:anywhere}
 .copy{flex:none;min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--soft);font:600 13px "Mukta",sans-serif;cursor:pointer;padding:0 10px}
 .copy:hover{color:var(--ink);border-color:var(--soft)}
@@ -122,7 +123,6 @@ footer .dots{color:var(--gold);letter-spacing:6px;font-size:18px}
   <div class="dots">• • •</div>
   Made with love by Rohit, Nikita, Bhavik &amp; Bhavya
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 {
@@ -160,16 +160,8 @@ for(const [id,list] of Object.entries(data)){
         <span class="ico ${x.k}">${icons[x.k]}</span>
         <span><b>${esc(x.t)}</b><small>${esc(x.h)}</small></span>
       </a>
-      <button class="copy" type="button" data-c="${esc(x.c||x.u)}" aria-label="Copy ${esc(x.t)} ${esc(x.h)}">Copy</button>
     </div>`).join('');
 }
-const toast=document.getElementById('toast');let tt;
-const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)};
-document.addEventListener('click',async e=>{
-  const b=e.target.closest('.copy');if(!b)return;
-  try{await navigator.clipboard.writeText(b.dataset.c);say('Copied: '+b.dataset.c)}
-  catch(err){say(b.dataset.c)}
-});
 const tor=document.getElementById('toran');let s='';
 for(let i=0;i<14;i++){
   const x=20+i*40,y=14+56*(1-((x-280)/280)**2)*0.5;
